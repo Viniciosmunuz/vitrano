@@ -1,4 +1,5 @@
 import { isDemoMode } from '@/lib/env';
+import { createSupabasePublicClient } from '@/lib/supabase/public';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import type { Article, Banner, Category, Product, ProductQuery } from '@/lib/types';
 import { discountPercent, normalizeText } from '@/lib/utils';
@@ -61,7 +62,7 @@ export async function getCategories(options: { includeInactive?: boolean } = {})
       .filter((c) => options.includeInactive || c.is_active)
       .sort((a, b) => a.display_order - b.display_order);
   }
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
   let query = supabase.from('categories').select('*').order('display_order', { ascending: true });
   if (!options.includeInactive) query = query.eq('is_active', true);
@@ -75,7 +76,7 @@ export async function getCategories(options: { includeInactive?: boolean } = {})
 
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
   if (isDemoMode) return demoCategories.find((c) => c.slug === slug && c.is_active) ?? null;
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return null;
   const { data } = await supabase.from('categories').select('*').eq('slug', slug).maybeSingle();
   return (data as Category) ?? null;
@@ -103,7 +104,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<Product[]> 
     return limit ? items.slice(0, limit) : items;
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
 
   let builder = supabase.from('products').select(PRODUCT_SELECT).eq('is_active', true);
@@ -145,7 +146,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<Product[]> 
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   if (isDemoMode) return demoProducts.find((p) => p.slug === slug && p.is_active) ?? null;
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return null;
   const { data } = await supabase.from('products').select(PRODUCT_SELECT).eq('slug', slug).maybeSingle();
   if (!data) return null;
@@ -176,7 +177,7 @@ export async function getPopularProducts(limit = 8): Promise<Product[]> {
       .sort((a, b) => b.views - a.views || a.display_order - b.display_order)
       .slice(0, limit);
   }
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
   const { data } = await supabase
     .from('products')
@@ -189,7 +190,7 @@ export async function getPopularProducts(limit = 8): Promise<Product[]> {
 
 export async function getAllProductSlugs(): Promise<Array<{ slug: string; updated_at?: string }>> {
   if (isDemoMode) return demoProducts.map((p) => ({ slug: p.slug, updated_at: p.created_at }));
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
   const { data } = await supabase.from('products').select('slug, updated_at').eq('is_active', true);
   return (data ?? []) as Array<{ slug: string; updated_at?: string }>;
@@ -201,7 +202,7 @@ export async function getAllProductSlugs(): Promise<Array<{ slug: string; update
 
 export async function getBanners(): Promise<Banner[]> {
   if (isDemoMode) return demoBanners.filter((b) => b.is_active);
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
   const { data } = await supabase
     .from('banners')
@@ -220,7 +221,7 @@ export async function getArticles(limit?: number): Promise<Article[]> {
     const items = demoArticles.filter((a) => a.is_published);
     return limit ? items.slice(0, limit) : items;
   }
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return [];
   let builder = supabase
     .from('articles')
@@ -234,7 +235,7 @@ export async function getArticles(limit?: number): Promise<Article[]> {
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   if (isDemoMode) return demoArticles.find((a) => a.slug === slug && a.is_published) ?? null;
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return null;
   const { data } = await supabase.from('articles').select('*').eq('slug', slug).maybeSingle();
   return (data as Article) ?? null;

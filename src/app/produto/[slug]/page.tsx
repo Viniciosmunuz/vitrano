@@ -11,7 +11,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { AffiliateDisclosure } from '@/components/layout/AffiliateDisclosure';
 import { getAllProductSlugs, getProductBySlug, getRelatedProducts } from '@/lib/data/repository';
-import { isDemoMode, siteUrl } from '@/lib/env';
+import { siteUrl } from '@/lib/env';
 import { discountPercent, truncate } from '@/lib/utils';
 
 export const revalidate = 300;
@@ -19,7 +19,6 @@ export const revalidate = 300;
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  if (!isDemoMode) return [];
   const slugs = await getAllProductSlugs();
   return slugs.map(({ slug }) => ({ slug }));
 }

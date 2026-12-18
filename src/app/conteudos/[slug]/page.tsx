@@ -8,14 +8,13 @@ import { AdSlot } from '@/components/ads/AdSlot';
 import { AffiliateDisclosure } from '@/components/layout/AffiliateDisclosure';
 import { getArticleBySlug, getArticles, getProducts } from '@/lib/data/repository';
 import { formatDate, truncate } from '@/lib/utils';
-import { isDemoMode, siteUrl } from '@/lib/env';
+import { siteUrl } from '@/lib/env';
 
 export const revalidate = 600;
 
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  if (!isDemoMode) return [];
   const articles = await getArticles();
   return articles.map((article) => ({ slug: article.slug }));
 }
