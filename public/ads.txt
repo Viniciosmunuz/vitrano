@@ -1,0 +1,5 @@
+# ads.txt — Vitrano
+# Depois que a conta do Google AdSense for aprovada, substitua 0000000000000000
+# pelo seu publisher ID (ca-pub-XXXXXXXXXXXXXXXX, sem o prefixo "ca-pub-").
+# O Google mostra a linha exata em: AdSense > Sites > ads.txt.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

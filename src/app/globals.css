@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: Georgia, serif;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-graphite antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  ::selection {
+    @apply bg-forest text-cream;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest/60 ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  .container-vitrano {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-forest/55;
+  }
+
+  .link-quiet {
+    @apply text-forest/70 transition-colors duration-200 hover:text-forest;
+  }
+
+  .surface {
+    @apply rounded-card border border-forest/10 bg-white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] text-sm font-semibold
+           transition-all duration-200 ease-soft disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest px-6 py-3 text-cream hover:bg-forest-600 active:translate-y-[1px];
+  }
+
+  .btn-amber {
+    @apply btn bg-amber px-6 py-3 text-forest-900 hover:bg-amber-deep hover:text-white active:translate-y-[1px];
+  }
+
+  .btn-outline {
+    @apply btn border border-forest/20 bg-transparent px-6 py-3 text-forest hover:border-forest/40 hover:bg-forest/[0.04];
+  }
+
+  .btn-ghost {
+    @apply btn px-4 py-2 text-forest/70 hover:bg-forest/[0.06] hover:text-forest;
+  }
+
+  .input {
+    @apply w-full rounded-[8px] border border-forest/15 bg-white px-4 py-2.5 text-sm text-graphite
+           placeholder:text-forest/35 focus:border-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/15;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-forest/60;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-sage/60;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent;
+    animation: shimmer 1.6s infinite;
+  }
+
+  .prose-vitrano {
+    @apply text-[16.5px] leading-[1.75] text-graphite/90;
+  }
+  .prose-vitrano h2 {
+    @apply mt-10 mb-3 font-display text-2xl font-semibold text-forest;
+  }
+  .prose-vitrano h3 {
+    @apply mt-8 mb-2 font-display text-xl font-semibold text-forest;
+  }
+  .prose-vitrano p {
+    @apply mb-5;
+  }
+  .prose-vitrano ul {
+    @apply mb-5 list-disc space-y-2 pl-5 marker:text-amber;
+  }
+  .prose-vitrano a {
+    @apply font-medium text-forest underline underline-offset-4 decoration-amber/70 hover:decoration-forest;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
