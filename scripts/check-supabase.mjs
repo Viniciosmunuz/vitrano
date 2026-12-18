@@ -29,11 +29,17 @@ else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)) warn(`NEXT_PUBLIC
 else ok('NEXT_PUBLIC_SUPABASE_URL definida');
 
 if (!anonKey) fail('NEXT_PUBLIC_SUPABASE_ANON_KEY não definida (.env.local)');
-else ok('NEXT_PUBLIC_SUPABASE_ANON_KEY definida');
+else if (anonKey.startsWith('sb_secret_')) fail('NEXT_PUBLIC_SUPABASE_ANON_KEY recebeu a chave SECRETA — use a publicável (sb_publishable_...)');
+else if (anonKey.startsWith('sb_publishable_')) ok('NEXT_PUBLIC_SUPABASE_ANON_KEY definida (chave publicável)');
+else if (anonKey.startsWith('ey')) ok('NEXT_PUBLIC_SUPABASE_ANON_KEY definida (anon key legada)');
+else warn('NEXT_PUBLIC_SUPABASE_ANON_KEY com formato inesperado');
 
 if (!serviceKey) warn('SUPABASE_SERVICE_ROLE_KEY não definida — o contador de cliques do botão COMPRAR fica desligado');
-else if (serviceKey === anonKey) fail('SUPABASE_SERVICE_ROLE_KEY é igual à anon key — copie a chave service_role');
-else ok('SUPABASE_SERVICE_ROLE_KEY definida');
+else if (serviceKey === anonKey) fail('SUPABASE_SERVICE_ROLE_KEY é igual à chave pública — use a chave secreta');
+else if (serviceKey.startsWith('sb_publishable_')) fail('SUPABASE_SERVICE_ROLE_KEY recebeu a chave publicável — use a secreta (sb_secret_...)');
+else if (serviceKey.startsWith('sb_secret_')) ok('SUPABASE_SERVICE_ROLE_KEY definida (chave secreta)');
+else if (serviceKey.startsWith('ey')) ok('SUPABASE_SERVICE_ROLE_KEY definida (service_role legada)');
+else warn('SUPABASE_SERVICE_ROLE_KEY com formato inesperado');
 
 if (!siteUrl) warn('NEXT_PUBLIC_SITE_URL não definida — canonical, sitemap e Open Graph usarão o valor padrão');
 else ok(`NEXT_PUBLIC_SITE_URL = ${siteUrl}`);
