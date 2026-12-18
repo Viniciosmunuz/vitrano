@@ -51,6 +51,7 @@ src/
 │  ├─ types.ts · utils.ts · validation.ts · env.ts · site.ts
 └─ middleware.ts                 renova sessão e protege /admin
 
+scripts/check-supabase.mjs       diagnóstico da configuração do Supabase
 supabase/schema.sql              tabelas, RLS, trigger e função de cliques
 supabase/seed.sql                categorias iniciais
 public/brand/                    logotipo oficial (completo e versao compacta)
@@ -70,7 +71,8 @@ Sem as variáveis do Supabase o site abre em **modo demonstração**: usa o cat�
 exemplo (identificado na interface), o painel fica somente leitura e os botões COMPRAR
 ficam desativados, porque produtos de demonstração não têm link de afiliado real.
 
-Outros comandos: `npm run build`, `npm start`, `npm run typecheck`, `npm run lint`.
+Outros comandos: `npm run build`, `npm start`, `npm run typecheck`, `npm run lint`,
+`npm run check:supabase` (diagnóstico da conexão com o banco).
 
 ## 4. Configurar o Supabase
 
@@ -85,6 +87,16 @@ Outros comandos: `npm run build`, `npm start`, `npm run typecheck`, `npm run lin
    Opcional: insira a mesma linha em `admin_users` para registro interno.
 5. **Project Settings → API**: copie `Project URL`, `anon public` e `service_role`
    para o `.env.local`.
+6. Confira tudo de uma vez:
+
+   ```bash
+   npm run check:supabase
+   ```
+
+   O script lê o `.env.local`, fala com o seu projeto e diz item a item o que já
+   está pronto: variáveis, as quatro tabelas, se a RLS bloqueia escrita anônima,
+   se a função `increment_product_views` existe e se o Auth responde. Ele não
+   grava nada e não imprime chaves.
 
 Regras de segurança já aplicadas: leitura pública só do que está ativo/publicado,
 escrita apenas para usuários autenticados, `service_role` usada somente no servidor.
