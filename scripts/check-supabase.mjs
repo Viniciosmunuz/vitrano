@@ -24,7 +24,12 @@ const title = (msg) => lines.push(`\n\x1b[1m${msg}\x1b[0m`);
 
 title('Variáveis de ambiente');
 
+const urlLooksValid = /^https?:\/\/.+/.test(url);
+
 if (!url) fail('NEXT_PUBLIC_SUPABASE_URL não definida (.env.local)');
+else if (url.startsWith('sb_')) fail('NEXT_PUBLIC_SUPABASE_URL recebeu uma chave — aqui vai o endereço do projeto (https://....supabase.co)');
+else if (!urlLooksValid) fail('NEXT_PUBLIC_SUPABASE_URL não é um endereço http(s) válido');
+else if (url.includes('/rest/v1') || url.includes('/auth/v1') || url.includes('/storage/v1')) fail('NEXT_PUBLIC_SUPABASE_URL deve ser só o endereço do projeto, sem /rest/v1 no final');
 else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)) warn(`NEXT_PUBLIC_SUPABASE_URL com formato inesperado: ${url}`);
 else ok('NEXT_PUBLIC_SUPABASE_URL definida');
 
@@ -44,8 +49,8 @@ else warn('SUPABASE_SERVICE_ROLE_KEY com formato inesperado');
 if (!siteUrl) warn('NEXT_PUBLIC_SITE_URL não definida — canonical, sitemap e Open Graph usarão o valor padrão');
 else ok(`NEXT_PUBLIC_SITE_URL = ${siteUrl}`);
 
-if (!url || !anonKey) {
-  lines.push('\nSem URL e anon key não dá para seguir. Preencha o .env.local e rode de novo.');
+if (!urlLooksValid || !anonKey) {
+  lines.push('\nFalta a URL do projeto ou a chave publicável. Preencha o .env.local e rode de novo.');
   console.log(lines.join('\n'));
   process.exit(1);
 }
